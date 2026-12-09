@@ -108,4 +108,26 @@ export const MY_APPS: Array<AppType> = [
     },
     status: 'beta',
   },
+  {
+    title: 'Tanoor',
+    description:
+      'Early-stage self-hostable recipe book: accounts and a personal library are in place; the UI is still rough while the product takes shape.',
+    link: 'https://tanoor.app',
+    screenshot: {
+      light: '/images/apps/tanoor-light.webp',
+      dark: '/images/apps/tanoor-dark.webp',
+    },
+    status: 'development',
+  },
+  {
+    title: 'Ashare Mandegar',
+    description:
+      'اشعار ماندگار — a Persian poetry site for reading and browsing lasting verses, with poets, poems and a quiet reading layout.',
+    link: 'https://ashare-mandegar.arsam.app',
+    screenshot: {
+      light: '/images/apps/ashare-mandegar-light.webp',
+      dark: '/images/apps/ashare-mandegar-dark.webp',
+    },
+    status: 'production',
+  },
 ]

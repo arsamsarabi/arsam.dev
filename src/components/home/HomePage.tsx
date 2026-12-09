@@ -16,6 +16,8 @@ const packages = MY_PROJECT_LINKS.filter(({ display }) => display)
 export const HomePage = () => {
   useSendPageLoadedEvent({ page: 'Home page' })
 
+  const [firstApp, secondApp, ...moreApps] = MY_APPS
+
   return (
     <div className="h-svh w-svw overflow-y-auto bg-site-bg bg-[image:var(--site-glow),linear-gradient(var(--site-overlay),var(--site-overlay)),var(--site-pattern)] font-body text-site-text">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
@@ -27,14 +29,9 @@ export const HomePage = () => {
         </nav>
 
         {/*
-          Bento on lg (4 columns, dense flow). DOM order drives placement:
-          | hero 3x1                | work 1x2 |
-          | featured pkg 2x1 | pkg  |          |
-          | first app 3x1            | pkg      |
-          |                          | pkg      |
-          | npm more | second app 3x1           |
-          | GH more  |                          |
-          Each app row is its own nested grid (AppRow).
+          Bento on lg (4 columns, dense flow). DOM order drives placement.
+          First two apps keep the package / see-more side stacks; later apps
+          span full width without a side column.
         */}
         <main className="grid grid-flow-row-dense grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
           <TerminalHero />
@@ -42,28 +39,35 @@ export const HomePage = () => {
           {packages.slice(0, 2).map((pkg, index) => (
             <PackageCard key={pkg.name} featured={index === 0} {...pkg} />
           ))}
-          <AppRow
-            app={MY_APPS[0]}
-            reverse
-            side={packages.slice(2, 4).map((pkg) => (
-              <PackageCard key={pkg.name} {...pkg} />
-            ))}
-          />
-          <AppRow
-            app={MY_APPS[1]}
-            side={
-              <>
-                <SeeMoreCard
-                  title="More packages on npm"
-                  link="https://www.npmjs.com/~arsamsarabi"
-                />
-                <SeeMoreCard
-                  title="More projects on GitHub"
-                  link={MY_SOCIAL_LINKS.github}
-                />
-              </>
-            }
-          />
+          {firstApp ? (
+            <AppRow
+              app={firstApp}
+              reverse
+              side={packages.slice(2, 4).map((pkg) => (
+                <PackageCard key={pkg.name} {...pkg} />
+              ))}
+            />
+          ) : null}
+          {secondApp ? (
+            <AppRow
+              app={secondApp}
+              side={
+                <>
+                  <SeeMoreCard
+                    title="More packages on npm"
+                    link="https://www.npmjs.com/~arsamsarabi"
+                  />
+                  <SeeMoreCard
+                    title="More projects on GitHub"
+                    link={MY_SOCIAL_LINKS.github}
+                  />
+                </>
+              }
+            />
+          ) : null}
+          {moreApps.map((app) => (
+            <AppRow key={app.title} app={app} />
+          ))}
           <ContactCard />
         </main>
       </div>
