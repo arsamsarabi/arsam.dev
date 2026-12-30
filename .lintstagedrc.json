@@ -1,5 +1,4 @@
 {
   "*.{js,jsx,ts,tsx}": ["pnpm lint"],
-  "*.{js,jsx,json,ts,tsx}": ["pnpm format"],
-  "*.tf": ["pnpm fmt"]
+  "*.{js,jsx,json,ts,tsx}": ["pnpm format"]
 }
