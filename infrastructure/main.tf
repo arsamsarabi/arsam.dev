@@ -8,10 +8,12 @@ terraform {
 }
 
 locals {
-  project_name                     = "arsam-dev"
-  git_repository_type              = "github"
-  git_repository_repo              = "arsamsarabi/arsam.dev"
-  git_repository_production_branch = "prod"
+  project_name        = "arsam-dev"
+  git_repository_type = "github"
+  git_repository_repo = "arsamsarabi/arsam.dev"
+  # Trunk-based development: main is the only long-lived branch and every
+  # merge to main deploys to production.
+  git_repository_production_branch = "main"
   git_repository_demo_branch       = "main"
   prod_url                         = "arsam.dev"
   demo_url                         = "demo.arsam.dev"

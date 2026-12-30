@@ -77,11 +77,16 @@ export const MY_PROJECT_LINKS: Array<ProjectType> = [
   },
 ]
 
+export type AppScreenshot = {
+  app: { light: string; dark: string }
+  site: { light: string; dark?: string }
+}
+
 export type AppType = {
   title: string
   description: string
   link: string
-  screenshot: { light: string; dark: string }
+  screenshot: AppScreenshot
   status: 'development' | 'beta' | 'production' | 'maintenance'
 }
 
@@ -89,11 +94,16 @@ export const MY_APPS: Array<AppType> = [
   {
     title: 'Homa',
     description:
-      'Self-hostable calendar with two-way CalDAV, Google and Microsoft sync, ICS subscriptions, and the Jalali calendar in English and Farsi.',
+      'Self-hostable calendar that puts every calendar on one timeline: two-way CalDAV, Google and Microsoft sync, ICS subscriptions, tasks, routines and the Jalali calendar in English and Farsi.',
     link: 'https://homa.day',
     screenshot: {
-      light: '/images/apps/homa-light.webp',
-      dark: '/images/apps/homa-dark.webp',
+      app: {
+        light: '/images/apps/homa-light.webp',
+        dark: '/images/apps/homa-dark.webp',
+      },
+      site: {
+        light: '/images/apps/marketing/homa-light.webp',
+      },
     },
     status: 'development',
   },
@@ -103,8 +113,13 @@ export const MY_APPS: Array<AppType> = [
       'Self-hostable bookmarks with folders, tags, full-text search and encrypted vaults for private links.',
     link: 'https://linkdean.app',
     screenshot: {
-      light: '/images/apps/linkdean-light.webp',
-      dark: '/images/apps/linkdean-dark.webp',
+      app: {
+        light: '/images/apps/linkdean-light.webp',
+        dark: '/images/apps/linkdean-dark.webp',
+      },
+      site: {
+        light: '/images/apps/marketing/linkdean-light.webp',
+      },
     },
     status: 'beta',
   },
@@ -114,19 +129,30 @@ export const MY_APPS: Array<AppType> = [
       'Early-stage self-hostable recipe book: accounts and a personal library are in place; the UI is still rough while the product takes shape.',
     link: 'https://tanoor.app',
     screenshot: {
-      light: '/images/apps/tanoor-light.webp',
-      dark: '/images/apps/tanoor-dark.webp',
+      app: {
+        light: '/images/apps/tanoor-light.webp',
+        dark: '/images/apps/tanoor-dark.webp',
+      },
+      site: {
+        light: '/images/apps/marketing/tanoor-light.webp',
+        dark: '/images/apps/marketing/tanoor-dark.webp',
+      },
     },
     status: 'development',
   },
   {
-    title: 'Ashare Mandegar',
+    title: 'Daana',
     description:
-      'اشعار ماندگار — a Persian poetry site for reading and browsing lasting verses, with poets, poems and a quiet reading layout.',
-    link: 'https://ashare-mandegar.arsam.app',
+      'Markdown notes app for Mac. Every note is a plain .md file in a folder you choose, with preview, one-key editing and plain-word search.',
+    link: 'https://daana.website',
     screenshot: {
-      light: '/images/apps/ashare-mandegar-light.webp',
-      dark: '/images/apps/ashare-mandegar-dark.webp',
+      app: {
+        light: '/images/apps/daana-light.webp',
+        dark: '/images/apps/daana-dark.webp',
+      },
+      site: {
+        light: '/images/apps/marketing/daana-light.webp',
+      },
     },
     status: 'production',
   },
