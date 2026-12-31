@@ -215,6 +215,33 @@
     );
     background-size: calc(100% / 6) 100%;
   }
+
+  /* App card screenshots drift slowly so the cards feel alive */
+  .card-shot {
+    animation: card-drift 22s ease-in-out infinite;
+    transform-origin: 50% 40%;
+    will-change: transform;
+  }
+
+  .group:hover .card-shot,
+  .group:focus-visible .card-shot {
+    animation-play-state: paused;
+  }
+
+  @keyframes card-drift {
+    0%,
+    6% {
+      transform: scale(1.07) translate3d(0, 0, 0);
+    }
+    46%,
+    58% {
+      transform: scale(1.07) translate3d(-1.6%, -2.4%, 0);
+    }
+    96%,
+    100% {
+      transform: scale(1.07) translate3d(0, 0, 0);
+    }
+  }
 }
 
 @layer utilities {
@@ -230,5 +257,11 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .card-shot {
+    animation: none;
+    transform: none;
+    will-change: auto;
   }
 }

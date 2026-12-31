@@ -1,3 +1,5 @@
+'use client'
+
 import { sendGAEvent } from '@next/third-parties/google'
 import type { ProjectType } from '#/constants/projects'
 

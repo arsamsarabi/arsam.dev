@@ -1,13 +1,12 @@
-'use client'
-
+import { Suspense } from 'react'
 import { MY_RECENT_EMPLOYERS } from '#/constants/employment'
 import { MY_APPS, MY_PROJECT_LINKS } from '#/constants/projects'
 import { MY_SOCIAL_LINKS } from '#/constants/socials'
-import { useSendPageLoadedEvent } from '#/hooks/useSendPageLoadedEvent'
 import { AppCard } from './AppCard'
 import { ContactCard } from './ContactCard'
+import { HomeAnalytics } from './HomeAnalytics'
 import { PackageCard } from './PackageCard'
-import { SocialLinks } from './SocialLinks'
+import { SocialSidebar, SocialSidebarSkeleton } from './SocialSidebar'
 import { ThemeToggle } from './ThemeToggle'
 import { WorkLog } from './WorkLog'
 
@@ -32,10 +31,9 @@ const FOCUS =
   'rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg'
 
 export const HomePage = () => {
-  useSendPageLoadedEvent({ page: 'Home page' })
-
   return (
     <div className="atelier-sheet min-h-svh">
+      <HomeAnalytics />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-[2px] focus:border focus:border-site-ink focus:bg-site-surface focus:px-3 focus:py-2 focus:font-code focus:text-[11px] focus:uppercase focus:tracking-[0.06em] focus:text-site-ink"
@@ -43,9 +41,9 @@ export const HomePage = () => {
         Skip to content
       </a>
       <div className="mx-auto min-h-svh w-[calc(100%-1.5rem)] max-w-[1320px] border-x border-site-line-soft bg-site-bg sm:w-[calc(100%-3rem)]">
-        <div className="grid min-h-svh lg:grid-cols-[228px_minmax(0,1fr)]">
-          <aside className="border-b border-site-line lg:border-b-0 lg:border-r">
-            <div className="flex flex-col gap-5 px-4 py-5 sm:px-6 lg:sticky lg:top-0 lg:h-svh lg:gap-6 lg:overflow-y-auto lg:px-[22px] lg:pb-7 lg:pt-7">
+        <div className="grid min-h-svh lg:grid-cols-[228px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+          <aside className="border-b border-site-line lg:col-start-1 lg:row-start-1 lg:border-b-0 lg:border-r">
+            <div className="flex flex-col gap-5 px-4 py-5 sm:px-6 lg:gap-6 lg:px-[22px] lg:pb-6 lg:pt-7">
               <div>
                 <p className="font-code text-[11px] font-medium uppercase tracking-[0.07em] text-site-ink">
                   ARSAM SARABI <span className="text-site-accent">✳</span>
@@ -78,22 +76,13 @@ export const HomePage = () => {
                 </ul>
               </nav>
 
-              <div>
-                <span className="mb-1.5 block font-code text-[10px] uppercase tracking-[0.09em] text-site-muted">
-                  Elsewhere
-                </span>
-                <div className="flex flex-wrap gap-x-4 gap-y-1.5 lg:flex-col">
-                  <SocialLinks variant="rail" />
-                </div>
-              </div>
-
               <ThemeToggle />
             </div>
           </aside>
 
           <main
             id="main-content"
-            className="min-w-0 px-4 pb-1 sm:px-6 lg:px-10"
+            className="min-w-0 px-4 pb-1 sm:px-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-10"
           >
             <section
               aria-labelledby="hero-title"
@@ -257,6 +246,10 @@ export const HomePage = () => {
               <span>arsam.dev</span>
             </div>
           </main>
+
+          <Suspense fallback={<SocialSidebarSkeleton />}>
+            <SocialSidebar />
+          </Suspense>
         </div>
       </div>
     </div>

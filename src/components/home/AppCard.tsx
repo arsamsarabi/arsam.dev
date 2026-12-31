@@ -1,3 +1,5 @@
+'use client'
+
 import { sendGAEvent } from '@next/third-parties/google'
 import type { AppType } from '#/constants/projects'
 
@@ -11,9 +13,10 @@ export type AppCardProps = {
 export const AppCard = ({ app, index }: AppCardProps) => {
   const tint = TINTS[index % TINTS.length]
   const number = String(index + 1).padStart(2, '0')
+  const host = new URL(app.link).host
 
   return (
-    <article className="group overflow-hidden rounded-[4px] border border-site-line bg-site-surface transition-colors hover:border-site-accent">
+    <article className="overflow-hidden rounded-[4px] border border-site-line bg-site-surface transition-colors hover:border-site-accent">
       <a
         href={app.link}
         target="_blank"
@@ -23,24 +26,61 @@ export const AppCard = ({ app, index }: AppCardProps) => {
             value: { title: app.title },
           })
         }
-        className="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-site-accent"
+        className="group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-site-accent"
       >
         <div
-          className={`m-2.5 mb-0 aspect-[16/10] overflow-hidden rounded-[2px] border border-site-line ${tint}`}
+          className={`relative m-2.5 mb-0 aspect-[16/10] overflow-hidden rounded-[2px] border border-site-line ${tint}`}
         >
-          {/* Lazy images skip loading while display:none, so only the visible theme's screenshot downloads */}
-          <img
-            src={app.screenshot.app.light}
-            alt={`${app.title} app screenshot`}
-            loading="lazy"
-            className="size-full object-cover object-left-top dark:hidden"
-          />
-          <img
-            src={app.screenshot.app.dark}
-            alt={`${app.title} app screenshot`}
-            loading="lazy"
-            className="hidden size-full object-cover object-left-top dark:block"
-          />
+          {/* Slowly drifting app screenshot; pauses on hover and respects reduced motion */}
+          <div
+            className="card-shot absolute inset-0"
+            style={{ animationDelay: `-${index * 5.5}s` }}
+          >
+            {/* Lazy images skip loading while display:none, so only the visible theme's screenshot downloads */}
+            <img
+              src={app.screenshot.app.light}
+              alt={`${app.title} app screenshot`}
+              loading="lazy"
+              className="size-full object-cover object-left-top dark:hidden"
+            />
+            <img
+              src={app.screenshot.app.dark}
+              alt={`${app.title} app screenshot`}
+              loading="lazy"
+              className="hidden size-full object-cover object-left-top dark:block"
+            />
+          </div>
+
+          {/* Marketing site preview that slides in on hover or keyboard focus */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2 right-2 hidden w-[38%] translate-y-2 overflow-hidden rounded-[2px] border border-site-line bg-site-bg opacity-0 shadow-[0_10px_24px_rgba(0,0,0,0.22)] transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none sm:block"
+          >
+            <div className="flex items-center gap-1.5 border-b border-site-line bg-site-surface px-2 py-1">
+              <span className="inline-flex items-center gap-1">
+                <span className="size-1 rounded-full bg-site-blush" />
+                <span className="size-1 rounded-full bg-site-butter" />
+                <span className="size-1 rounded-full bg-site-mint" />
+              </span>
+              <span className="truncate font-code text-[8px] tracking-[0.04em] text-site-muted">
+                {host}
+              </span>
+            </div>
+            <div className="aspect-[16/10] overflow-hidden bg-site-line-soft">
+              <img
+                src={app.screenshot.site.light}
+                alt=""
+                loading="lazy"
+                className="size-full object-cover object-left-top dark:hidden"
+              />
+              <img
+                src={app.screenshot.site.dark ?? app.screenshot.site.light}
+                alt=""
+                loading="lazy"
+                className="hidden size-full object-cover object-left-top dark:block"
+              />
+            </div>
+          </div>
         </div>
         <div className="flex flex-col gap-2.5 px-[18px] pb-[18px] pt-[15px]">
           <div className="flex flex-wrap gap-1.5">
