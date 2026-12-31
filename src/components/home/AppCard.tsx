@@ -1,108 +1,74 @@
 import { sendGAEvent } from '@next/third-parties/google'
-import { Icon, type IconNamesType } from '#/components/Icon'
 import type { AppType } from '#/constants/projects'
 
-const STATUS_STYLES: Record<
-  AppType['status'],
-  { icon: IconNamesType; className: string }
-> = {
-  development: { icon: 'hammer', className: 'text-site-warn' },
-  beta: { icon: 'flask-conical', className: 'text-site-info' },
-  production: { icon: 'circle-check', className: 'text-site-live' },
-  maintenance: { icon: 'wrench', className: 'text-site-muted' },
+const TINTS = ['bg-site-sky', 'bg-site-mint', 'bg-site-butter', 'bg-site-blush']
+
+export type AppCardProps = {
+  app: AppType
+  index: number
 }
 
-const StatusLabel = ({ status }: { status: AppType['status'] }) => {
-  const { icon, className } = STATUS_STYLES[status]
-  return (
-    <span
-      className={`ml-auto inline-flex items-center gap-1.5 self-center font-code text-sm ${className}`}
-    >
-      <Icon name={icon} className="size-5" />
-      {status}
-    </span>
-  )
-}
-
-const BrowserDots = () => (
-  <span aria-hidden="true" className="flex items-center gap-1">
-    <span className="size-1.5 rounded-full bg-brand-danger" />
-    <span className="size-1.5 rounded-full bg-brand-warning" />
-    <span className="size-1.5 rounded-full bg-brand-success" />
-  </span>
-)
-
-export const AppCard = ({
-  title,
-  description,
-  link,
-  screenshot,
-  status,
-}: AppType) => {
-  const host = new URL(link).host
+export const AppCard = ({ app, index }: AppCardProps) => {
+  const tint = TINTS[index % TINTS.length]
+  const number = String(index + 1).padStart(2, '0')
 
   return (
-    <a
-      href={link}
-      target="_blank"
-      rel="noreferrer"
-      onClick={() =>
-        sendGAEvent('event', 'Project link click', { value: { title } })
-      }
-      className="group flex flex-col gap-5 rounded-2xl border border-site-border bg-site-card p-6 transition-colors hover:border-site-accent focus-visible:border-site-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg md:col-span-2 md:flex-row lg:col-span-3"
-    >
-      {/* Lazy images skip loading while display:none, so only the visible theme's screenshot downloads */}
-      <div className="relative aspect-[16/10] shrink-0 overflow-hidden rounded-xl border border-site-border bg-site-raised md:w-1/2 lg:w-3/5">
-        <img
-          src={screenshot.app.light}
-          alt={`${title} app screenshot`}
-          loading="lazy"
-          className="size-full object-cover object-left-top dark:hidden"
-        />
-        <img
-          src={screenshot.app.dark}
-          alt={`${title} app screenshot`}
-          loading="lazy"
-          className="hidden size-full object-cover object-left-top dark:block"
-        />
-
-        {/* Marketing site screenshot in a small browser window over the app */}
-        <figure className="absolute bottom-3 right-3 w-[42%] overflow-hidden rounded-lg border border-site-border bg-site-bg shadow-xl shadow-black/20 transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1">
-          <div className="flex items-center gap-2 border-b border-site-border bg-site-card px-2 py-1.5">
-            <BrowserDots />
-            <span className="truncate font-code text-[10px] text-site-muted">
-              {host}
+    <article className="group overflow-hidden rounded-[4px] border border-site-line bg-site-surface transition-colors hover:border-site-accent">
+      <a
+        href={app.link}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() =>
+          sendGAEvent('event', 'Project link click', {
+            value: { title: app.title },
+          })
+        }
+        className="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-site-accent"
+      >
+        <div
+          className={`m-2.5 mb-0 aspect-[16/10] overflow-hidden rounded-[2px] border border-site-line ${tint}`}
+        >
+          {/* Lazy images skip loading while display:none, so only the visible theme's screenshot downloads */}
+          <img
+            src={app.screenshot.app.light}
+            alt={`${app.title} app screenshot`}
+            loading="lazy"
+            className="size-full object-cover object-left-top dark:hidden"
+          />
+          <img
+            src={app.screenshot.app.dark}
+            alt={`${app.title} app screenshot`}
+            loading="lazy"
+            className="hidden size-full object-cover object-left-top dark:block"
+          />
+        </div>
+        <div className="flex flex-col gap-2.5 px-[18px] pb-[18px] pt-[15px]">
+          <div className="flex flex-wrap gap-1.5">
+            <span
+              className={`rounded-[2px] px-2 py-1 font-code text-[9.5px] uppercase tracking-[0.06em] text-site-ink ${tint}`}
+            >
+              {app.status}
             </span>
           </div>
-          <div className="aspect-[16/10] overflow-hidden">
-            <img
-              src={screenshot.site.light}
-              alt={`${title} website screenshot`}
-              loading="lazy"
-              className="size-full object-cover object-left-top dark:hidden"
-            />
-            <img
-              src={screenshot.site.dark ?? screenshot.site.light}
-              alt={`${title} website screenshot`}
-              loading="lazy"
-              className="hidden size-full object-cover object-left-top dark:block"
-            />
+          <div className="flex items-center gap-3">
+            <span className="font-code text-[10px] tracking-[0.08em] text-site-muted">
+              {number}
+            </span>
+            <h3 className="font-heading text-[27px] font-medium leading-none tracking-[-0.025em] text-site-ink">
+              {app.title}
+            </h3>
+            <span
+              aria-hidden="true"
+              className="ml-auto text-base text-site-accent motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5"
+            >
+              ↗
+            </span>
           </div>
-        </figure>
-      </div>
-      <div className="flex flex-1 flex-col gap-4">
-        <div className="flex items-baseline gap-3">
-          <h2 className="font-body text-2xl font-semibold text-site-strong">
-            {title}
-          </h2>
-          <StatusLabel status={status} />
+          <p className="text-[13.5px] leading-[1.6] text-site-muted">
+            {app.description}
+          </p>
         </div>
-        <p className="leading-relaxed">{description}</p>
-        <span className="mt-auto inline-flex items-center gap-1.5 font-code text-sm text-site-accent">
-          {host}
-          <span aria-hidden="true">↗</span>
-        </span>
-      </div>
-    </a>
+      </a>
+    </article>
   )
 }

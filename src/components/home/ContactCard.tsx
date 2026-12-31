@@ -1,48 +1,51 @@
-import { Icon } from '#/components/Icon'
-import { MY_SOCIAL_MEDIA } from '#/constants/socials'
+import { SocialLinks } from './SocialLinks'
 
 const EMAIL = 'me@arsam.dev'
 
 export const ContactCard = () => {
   return (
     <section
+      id="contact"
       aria-labelledby="contact-title"
-      className="col-span-full flex flex-col gap-6 rounded-2xl border border-site-border bg-site-card px-6 py-8 sm:px-9 md:flex-row md:items-end md:justify-between"
+      className="scroll-mt-6 border-t border-site-ink pb-6 pt-10"
     >
-      <div className="flex flex-col gap-3">
-        <p className="font-code text-sm text-site-muted">
-          <span className="text-site-live">$</span> contact --say-hello
-        </p>
-        <h2
-          id="contact-title"
-          className="font-heading text-3xl font-bold text-site-strong"
-        >
-          Let&apos;s talk
-        </h2>
-        <a
-          href={`mailto:${EMAIL}`}
-          className="inline-flex min-h-11 w-fit items-center gap-2 font-code text-lg text-site-accent underline-offset-4 hover:underline"
-        >
-          <Icon name="email" className="size-5" />
-          {EMAIL}
-        </a>
+      <div className="grid gap-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+        <div>
+          <p className="font-code text-[11px] uppercase tracking-[0.09em] text-site-accent">
+            [ 05 — Contact ]
+          </p>
+          <p className="mb-3.5 mt-4 font-code text-[11px] tracking-[0.05em] text-site-muted">
+            <span aria-hidden="true" className="text-site-accent">
+              $
+            </span>{' '}
+            contact --say-hello
+          </p>
+          <h2
+            id="contact-title"
+            className="font-heading text-[clamp(2.625rem,6vw,4.125rem)] font-medium leading-[0.96] tracking-[-0.035em] text-site-ink"
+          >
+            Let&apos;s{' '}
+            <em className="font-normal italic text-site-accent">talk.</em>
+          </h2>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="mt-4 inline-flex min-h-9 items-center gap-2 rounded-[2px] border-b border-site-accent pb-[3px] font-code text-[12.5px] tracking-[0.02em] text-site-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg"
+          >
+            {EMAIL} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div className="flex flex-col gap-3.5 lg:pb-1">
+          <nav
+            aria-label="Social links"
+            className="flex flex-wrap gap-x-4 gap-y-2"
+          >
+            <SocialLinks variant="contact" />
+          </nav>
+          <span className="font-code text-[10px] uppercase tracking-[0.07em] text-site-muted">
+            arsam.dev
+          </span>
+        </div>
       </div>
-      <ul className="flex flex-wrap gap-x-6 gap-y-2 font-code text-sm">
-        {MY_SOCIAL_MEDIA.map(({ icon, link, text }) => (
-          <li key={link}>
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${icon} (${text})`}
-              className="inline-flex min-h-11 items-center gap-2 text-site-muted transition-colors hover:text-site-strong"
-            >
-              <Icon name={icon} className="size-5" />
-              {icon}
-            </a>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }

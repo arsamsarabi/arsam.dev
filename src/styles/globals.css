@@ -4,65 +4,71 @@
 
 @layer base {
   :root {
-    /* Lapis velvet evening: lapis primary, plum secondary, magenta accent */
-    --brand-primary-lightest: #eef1fa;
-    --brand-primary-light: #9aa9dc;
-    --brand-primary: #213885;
-    --brand-primary-dark: #142560;
-    --brand-primary-darkest: #081849;
+    /* Atelier Grid palette: chalk, steel blue, pastel frames */
+    --brand-primary-lightest: #fbfaf7;
+    --brand-primary-light: #8fc3d6;
+    --brand-primary: #2c5f73;
+    --brand-primary-dark: #245062;
+    --brand-primary-darkest: #173642;
 
-    --brand-secondary-lightest: #f6f0f8;
-    --brand-secondary-light: #b89bc7;
-    --brand-secondary: #5f3475;
-    --brand-secondary-dark: #43234f;
-    --brand-secondary-darkest: #24132b;
+    --brand-secondary-lightest: #f1f6f4;
+    --brand-secondary-light: #9dc8b9;
+    --brand-secondary: #2f6557;
+    --brand-secondary-dark: #234f43;
+    --brand-secondary-darkest: #142e27;
 
-    --brand-accent-lightest: #f9eff5;
-    --brand-accent-light: #d79ac4;
-    --brand-accent: #893172;
-    --brand-accent-dark: #5f2150;
-    --brand-accent-darkest: #2d1026;
+    --brand-accent-lightest: #faf5f2;
+    --brand-accent-light: #e6b5a8;
+    --brand-accent: #a85f4e;
+    --brand-accent-dark: #7d4438;
+    --brand-accent-darkest: #3a1f19;
 
-    /* Status colours kept cool and dusky to sit with the palette */
-    --brand-success-lightest: #ecf7f4;
+    --brand-success-lightest: #eef6f2;
     --brand-success-light: #8fcfbf;
-    --brand-success: #2e8a76;
-    --brand-success-dark: #1b604f;
-    --brand-success-darkest: #0d2722;
+    --brand-success: #2f6557;
+    --brand-success-dark: #234f43;
+    --brand-success-darkest: #142e27;
 
-    --brand-danger-lightest: #fcf0f3;
-    --brand-danger-light: #f0a0b3;
-    --brand-danger: #c23b5e;
-    --brand-danger-dark: #8a2741;
-    --brand-danger-darkest: #2e0d16;
+    --brand-danger-lightest: #fcf0f0;
+    --brand-danger-light: #e6a79a;
+    --brand-danger: #b2553f;
+    --brand-danger-dark: #7d3a2c;
+    --brand-danger-darkest: #33160f;
 
-    --brand-warning-lightest: #fbf3e6;
-    --brand-warning-light: #f1c98f;
-    --brand-warning: #d99a3e;
-    --brand-warning-dark: #7a4f16;
-    --brand-warning-darkest: #2e1e09;
+    --brand-warning-lightest: #fbf5e6;
+    --brand-warning-light: #e6cf94;
+    --brand-warning: #9a7a2c;
+    --brand-warning-dark: #6a541d;
+    --brand-warning-darkest: #2c220c;
 
     /* Home page theme: light tokens here, dark tokens under :root.dark */
-    --site-bg: #f7f2ec;
-    --site-card: rgb(255 253 250 / 0.7);
-    /* Black wash laid over the pattern, under the cards */
-    --site-overlay: rgb(0 0 0 / 0.06);
-    /* Colour glows, dark theme only */
-    --site-glow: none;
-    /* Interlaced strapwork with eight-point rosettes, tiled behind the cards */
-    --site-pattern: url('/images/patterns/strapwork-light.svg');
-    --site-raised: #efe7de;
-    --site-border: #e3d9ce;
-    --site-strong: #081849;
-    --site-text: #2b3560;
-    --site-muted: #4b5270;
-    --site-accent: #213885;
-    --site-live: #1b604f;
-    --site-info: #5f3475;
-    --site-warn: #7a4f16;
+    --site-bg: #f2f1ec;
+    --site-surface: #fbfaf7;
+    --site-line: #d6d4cb;
+    --site-line-soft: #e6e4dc;
+    --site-ink: #1c2321;
+    --site-muted: #58625d;
+    --site-accent: #2c5f73;
+    --site-sky: #d2e5ee;
+    --site-mint: #d5eadd;
+    --site-butter: #f0e5bc;
+    --site-blush: #f1ddd6;
 
-    --brand-dark: 225 80% 16%;
-    --brand-light: 31 48% 95%;
+    /* Legacy names kept for the blog components and shared UI */
+    --site-card: var(--site-surface);
+    --site-raised: var(--site-line-soft);
+    --site-border: var(--site-line);
+    --site-strong: var(--site-ink);
+    --site-text: var(--site-ink);
+    --site-live: var(--site-accent);
+    --site-info: var(--site-accent);
+    --site-warn: var(--site-accent);
+    --site-pattern: none;
+    --site-glow: none;
+    --site-overlay: transparent;
+
+    --brand-dark: 195 45% 16%;
+    --brand-light: 51 20% 94%;
 
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -94,50 +100,79 @@
 
 /* next-themes puts .dark on <html> from the saved choice, else the OS setting */
 :root.dark {
-  /* Ink with a lapis undertone; colour comes from soft glows, not the cards */
-  --site-bg: #060a1c;
-  --site-card: rgb(18 22 42 / 0.6);
-  --site-overlay: rgb(0 0 0 / 0.35);
-  --site-glow: radial-gradient(
-      60rem 40rem at 10% -10%,
-      rgb(33 56 133 / 0.6),
-      transparent 70%
-    ),
-    radial-gradient(
-      50rem 36rem at 105% 110%,
-      rgb(137 49 114 / 0.28),
-      transparent 70%
-    );
-  --site-pattern: url('/images/patterns/strapwork-dark.svg');
-  --site-raised: #141932;
-  --site-border: rgb(200 210 255 / 0.1);
-  --site-strong: #f5f6fb;
-  --site-text: #c9cdde;
-  --site-muted: #9ea4bc;
-  --site-accent: #a3b4ee;
-  --site-live: #8fcfbf;
-  --site-info: #d3b0e2;
-  --site-warn: #f1c98f;
+  --site-bg: #121817;
+  --site-surface: #1a211f;
+  --site-line: #2b3532;
+  --site-line-soft: #1f2826;
+  --site-ink: #edf1ec;
+  --site-muted: #9fada6;
+  --site-accent: #8fc3d6;
+  --site-sky: #213642;
+  --site-mint: #20382e;
+  --site-butter: #383223;
+  --site-blush: #3b2c28;
+
+  --brand-primary-lightest: #121817;
+  --brand-primary-light: #2c5f73;
+  --brand-primary: #8fc3d6;
+  --brand-primary-dark: #8fc3d6;
+  --brand-primary-darkest: #121817;
+
+  --brand-secondary-lightest: #121817;
+  --brand-secondary-light: #234f43;
+  --brand-secondary: #9dc8b9;
+  --brand-secondary-dark: #9dc8b9;
+  --brand-secondary-darkest: #121817;
+
+  --brand-accent-lightest: #121817;
+  --brand-accent-light: #7d4438;
+  --brand-accent: #e6b5a8;
+  --brand-accent-dark: #e6b5a8;
+  --brand-accent-darkest: #121817;
+
+  --brand-success-lightest: #121817;
+  --brand-success-light: #234f43;
+  --brand-success: #9dc8b9;
+  --brand-success-dark: #9dc8b9;
+  --brand-success-darkest: #121817;
+
+  --brand-danger-lightest: #121817;
+  --brand-danger-light: #7d3a2c;
+  --brand-danger: #e6a79a;
+  --brand-danger-dark: #e6a79a;
+  --brand-danger-darkest: #121817;
+
+  --brand-warning-lightest: #121817;
+  --brand-warning-light: #6a541d;
+  --brand-warning: #e6cf94;
+  --brand-warning-dark: #e6cf94;
+  --brand-warning-darkest: #121817;
+
+  --brand-dark: 50 14% 92%;
+  --brand-light: 165 13% 8%;
 }
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
   }
 
   * {
     @apply border-border;
   }
 
-  html,
-  body {
-    width: 100svw;
-    height: 100svh;
-    overflow: hidden;
+  html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-brand-light font-body text-brand-dark;
+    @apply min-h-svh w-full bg-site-bg font-body text-site-ink antialiased;
   }
 
   h1,
@@ -146,7 +181,7 @@
   h4,
   h5,
   h6 {
-    @apply font-heading font-semibold;
+    @apply font-heading;
   }
 
   code {
@@ -154,8 +189,8 @@
   }
 
   ::selection {
-    background-color: var(--brand-primary-dark);
-    color: var(--brand-primary-lightest);
+    background-color: var(--site-accent);
+    color: var(--site-bg);
   }
 
   ::-webkit-scrollbar {
@@ -165,7 +200,20 @@
 
   ::-webkit-scrollbar-thumb {
     border-radius: 4px;
-    background-color: var(--site-border);
+    background-color: var(--site-line);
+  }
+}
+
+@layer components {
+  /* Vertical column guides behind the framed page */
+  .atelier-sheet {
+    background-color: var(--site-bg);
+    background-image: linear-gradient(
+      to right,
+      var(--site-line-soft) 1px,
+      transparent 1px
+    );
+    background-size: calc(100% / 6) 100%;
   }
 }
 
@@ -176,5 +224,11 @@
 
   .center-child {
     @apply flex items-center justify-center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
