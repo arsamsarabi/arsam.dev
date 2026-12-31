@@ -41,8 +41,8 @@ export const HomePage = () => {
         Skip to content
       </a>
       <div className="mx-auto min-h-svh w-[calc(100%-1.5rem)] max-w-[1320px] border-x border-site-line-soft bg-site-bg sm:w-[calc(100%-3rem)]">
-        <div className="grid min-h-svh lg:grid-cols-[228px_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-          <aside className="border-b border-site-line lg:col-start-1 lg:row-start-1 lg:border-b-0 lg:border-r">
+        <div className="atelier-layout min-h-svh">
+          <aside className="atelier-rail border-b border-site-line lg:border-b-0 lg:border-r">
             <div className="flex flex-col gap-5 px-4 py-5 sm:px-6 lg:gap-6 lg:px-[22px] lg:pb-6 lg:pt-7">
               <div>
                 <p className="font-code text-[11px] font-medium uppercase tracking-[0.07em] text-site-ink">
@@ -82,7 +82,7 @@ export const HomePage = () => {
 
           <main
             id="main-content"
-            className="min-w-0 px-4 pb-1 sm:px-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-10"
+            className="atelier-main min-w-0 px-4 sm:px-6 lg:px-10"
           >
             <section
               aria-labelledby="hero-title"
@@ -240,16 +240,16 @@ export const HomePage = () => {
 
             <WorkLog />
             <ContactCard />
-
-            <div className="flex flex-wrap justify-between gap-2.5 border-t border-site-line py-3.5 font-code text-[9.5px] uppercase tracking-[0.07em] text-site-muted">
-              <span>© {new Date().getFullYear()} Arsam Sarabi</span>
-              <span>arsam.dev</span>
-            </div>
           </main>
 
           <Suspense fallback={<SocialSidebarSkeleton />}>
             <SocialSidebar />
           </Suspense>
+
+          <footer className="atelier-footer flex flex-wrap justify-between gap-2.5 border-t border-site-line px-4 py-3.5 font-code text-[9.5px] uppercase tracking-[0.07em] text-site-muted sm:px-6 lg:px-10">
+            <span>© {new Date().getFullYear()} Arsam Sarabi</span>
+            <span>arsam.dev</span>
+          </footer>
         </div>
       </div>
     </div>

@@ -5,7 +5,7 @@ const FOCUS =
   'rounded-[2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg'
 
 const SHELL =
-  'border-t border-site-line lg:col-start-1 lg:row-start-2 lg:border-r lg:border-t-0'
+  'atelier-social border-t border-site-line lg:border-r lg:border-t-0'
 
 const INNER =
   'flex flex-col gap-5 px-4 py-5 sm:px-6 lg:px-[22px] lg:pb-7 lg:pt-2'

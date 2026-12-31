@@ -216,6 +216,45 @@
     background-size: calc(100% / 6) 100%;
   }
 
+  /* Page grid: rail and social sidebar on the left on wide screens;
+     on narrow screens the social sidebar sits above the footer */
+  .atelier-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'rail'
+      'main'
+      'social'
+      'footer';
+  }
+
+  .atelier-rail {
+    grid-area: rail;
+  }
+
+  .atelier-main {
+    grid-area: main;
+  }
+
+  .atelier-social {
+    grid-area: social;
+  }
+
+  .atelier-footer {
+    grid-area: footer;
+  }
+
+  @media (min-width: 1024px) {
+    .atelier-layout {
+      grid-template-columns: 228px minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      grid-template-areas:
+        'rail main'
+        'social main'
+        'social footer';
+    }
+  }
+
   /* App card screenshots drift slowly so the cards feel alive */
   .card-shot {
     animation: card-drift 22s ease-in-out infinite;
