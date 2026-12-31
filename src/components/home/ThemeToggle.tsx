@@ -1,5 +1,6 @@
 'use client'
 
+import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 
@@ -14,12 +15,29 @@ export const ThemeToggle = () => {
   return (
     <button
       type="button"
-      className="inline-flex min-h-9 items-center gap-1.5 self-start rounded-[2px] border border-site-line bg-site-surface px-3 py-2 font-code text-[10px] uppercase tracking-[0.06em] text-site-ink transition-colors hover:border-site-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg"
-      aria-label={`Switch to ${nextTheme} theme`}
+      role="switch"
+      aria-checked={isDark}
+      aria-label="Dark theme"
       title={`Switch to ${nextTheme} theme`}
+      className="inline-flex items-center gap-0.5 self-start rounded-[2px] border border-site-line bg-site-surface p-1 transition-colors hover:border-site-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-site-accent focus-visible:ring-offset-2 focus-visible:ring-offset-site-bg"
       onClick={() => setTheme(nextTheme)}
     >
-      <span aria-hidden="true">{isDark ? 'Light' : 'Dark'}</span>
+      <span
+        aria-hidden="true"
+        className={`inline-flex size-7 items-center justify-center rounded-[2px] transition-colors ${
+          isDark ? 'text-site-muted' : 'bg-site-butter text-site-ink'
+        }`}
+      >
+        <Sun className="size-3.5" strokeWidth={1.75} />
+      </span>
+      <span
+        aria-hidden="true"
+        className={`inline-flex size-7 items-center justify-center rounded-[2px] transition-colors ${
+          isDark ? 'bg-site-sky text-site-ink' : 'text-site-muted'
+        }`}
+      >
+        <Moon className="size-3.5" strokeWidth={1.75} />
+      </span>
     </button>
   )
 }
