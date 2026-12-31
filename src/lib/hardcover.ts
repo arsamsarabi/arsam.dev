@@ -181,11 +181,11 @@ const fetchCurrentlyReading = async (
   return normalizeReading(payload)
 }
 
-// Cache for 30 minutes so each page view does not call Hardcover.
+// Cache for one minute so reading progress updates soon after a change in Hardcover.
 const getCachedCurrentlyReading = unstable_cache(
   async (token: string) => fetchCurrentlyReading(token),
   ['hardcover-currently-reading'],
-  { revalidate: 1800 }
+  { revalidate: 60 }
 )
 
 export const getCurrentlyReading =
